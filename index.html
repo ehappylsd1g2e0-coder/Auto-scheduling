@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>松本 → 東京（新宿）バス＆宿 自動予約ガイド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="長野県松本市から東京（新宿）へ、バス移動と『安心お宿 新宿』の予約をまとめて支援するサイト。乗降車場所・乗車時間、部屋タイプ・泊数を指定して、外部サイトでの予約手続きをスムーズに案内します。">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>松本 → 東京（新宿） 予約ナビ</h1>
+      <p class="subtitle">バス移動と『安心お宿 新宿』の予約をまとめてサポート</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="bus-section">
+      <h2>バス予約</h2>
+      <p class="section-lead">移動はすべてバス前提。片道/往復を選び、行き・帰りの乗降車場所と日時を指定してください。</p>
+
+      <div class="trip-type">
+        <label><input type="radio" name="trip-type" value="oneway" checked> 片道</label>
+        <label><input type="radio" name="trip-type" value="round"> 往復</label>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="バス行程">
+        <button class="tab active" id="tab-outbound" role="tab" aria-selected="true" aria-controls="panel-outbound">行き</button>
+        <button class="tab" id="tab-return" role="tab" aria-selected="false" aria-controls="panel-return">帰り</button>
+      </div>
+
+      <form id="bus-form" novalidate>
+        <div class="grid">
+          <div class="form-field">
+            <label for="bus-date">乗車日</label>
+            <input type="date" id="bus-date" required />
+            <small class="hint">本日以降の日付を選択</small>
+          </div>
+          <div class="form-field">
+            <label for="bus-time">乗車時間</label>
+            <input type="time" id="bus-time" required />
+            <small class="hint">例: 08:30</small>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="form-field">
+            <label for="bus-from">乗車場所</label>
+            <select id="bus-from" required>
+              <option value="" disabled selected>選択してください</option>
+              <option value="matsumoto-station">松本駅（お城口）</option>
+              <option value="matsumoto-bt">松本バスターミナル</option>
+              <option value="shiojiri">塩尻駅</option>
+              <option value="busta-shinjuku">バスタ新宿</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="bus-to">降車場所</label>
+            <select id="bus-to" required>
+              <option value="" disabled selected>選択してください</option>
+              <option value="shinjuku">バスタ新宿（新宿駅）</option>
+              <option value="tokyo-station">東京駅</option>
+              <option value="shibuya">渋谷</option>
+              <option value="hirooka-nomura">広丘野村</option>
+              <option value="matsumoto-inter-mae">松本インター前</option>
+              <option value="matsumoto-ekimae">松本駅前</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="form-field">
+            <label for="bus-people">人数</label>
+            <input type="number" id="bus-people" min="1" max="10" value="1" required />
+          </div>
+        </div>
+      </form>
+
+      <form id="bus-form-return" class="bus-return hidden" novalidate aria-hidden="true">
+        <div class="grid">
+          <div class="form-field">
+            <label for="bus2-date">乗車日（帰り）</label>
+            <input type="date" id="bus2-date" />
+            <small class="hint">往復の場合に入力</small>
+          </div>
+          <div class="form-field">
+            <label for="bus2-time">乗車時間（帰り）</label>
+            <input type="time" id="bus2-time" />
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="form-field">
+            <label for="bus2-from">乗車場所（帰り）</label>
+            <select id="bus2-from">
+              <option value="" disabled selected>選択してください</option>
+              <option value="matsumoto-station">松本駅（お城口）</option>
+              <option value="matsumoto-bt">松本バスターミナル</option>
+              <option value="shiojiri">塩尻駅</option>
+              <option value="busta-shinjuku">バスタ新宿</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="bus2-to">降車場所（帰り）</label>
+            <select id="bus2-to">
+              <option value="" disabled selected>選択してください</option>
+              <option value="shinjuku">バスタ新宿（新宿駅）</option>
+              <option value="tokyo-station">東京駅</option>
+              <option value="shibuya">渋谷</option>
+              <option value="hirooka-nomura">広丘野村</option>
+              <option value="matsumoto-inter-mae">松本インター前</option>
+              <option value="matsumoto-ekimae">松本駅前</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="form-field">
+            <label for="bus2-people">人数（帰り）</label>
+            <input type="number" id="bus2-people" min="1" max="10" value="1" />
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="hotel-section">
+      <h2>ホテル予約（安心お宿 新宿）</h2>
+      <p class="section-lead">部屋タイプと泊数を指定します。支払いは現地で行います。</p>
+      <form id="hotel-form" novalidate>
+        <div class="grid">
+          <div class="form-field">
+            <label for="hotel-checkin">チェックイン日</label>
+            <input type="date" id="hotel-checkin" required />
+          </div>
+          <div class="form-field">
+            <label for="hotel-nights">泊数</label>
+            <input type="number" id="hotel-nights" min="1" max="14" value="1" required />
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="form-field">
+            <label for="hotel-room">部屋タイプ</label>
+            <select id="hotel-room" required>
+              <option value="" disabled selected>選択してください</option>
+              <option value="capsule-male">男性カプセル</option>
+              <option value="capsule-female">女性カプセル</option>
+              <option value="premium">プレミアム（空き状況による）</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="hotel-people">宿泊人数</label>
+            <input type="number" id="hotel-people" min="1" max="2" value="1" required />
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="form-field">
+            <label for="hotel-plan">希望プラン（任意・キーワード）</label>
+            <input type="text" id="hotel-plan" placeholder="例：プレミアムプラン、朝食付き など" />
+            <small class="hint">検索補助に使用します（公式サイトに直接反映できない場合があります）。</small>
+          </div>
+        </div>
+
+        <p class="note">注）本サイトは予約操作を支援するナビです。最終の予約確定は各公式サイト上で行ってください。</p>
+      </form>
+    </section>
+
+    <section class="card" id="confirm-section">
+      <h2>内容確認</h2>
+      <div class="form-field" style="margin-bottom:12px;">
+        <label>予約対象</label>
+        <div class="trip-type" role="group" aria-label="予約対象">
+          <label><input type="radio" name="reserve-target" value="both" checked> バス＋お宿</label>
+          <label><input type="radio" name="reserve-target" value="bus"> バスのみ</label>
+          <label><input type="radio" name="reserve-target" value="hotel"> お宿のみ</label>
+        </div>
+      </div>
+      <div id="summary" class="summary">
+        <p>入力内容がここに表示されます。</p>
+      </div>
+      <div class="actions">
+        <button id="preview-btn" class="btn-outline">確認を更新</button>
+        <button id="reserve-btn" class="btn-primary">予約手続きへ</button>
+      </div>
+      <p class="reminder">予約手続きへ進むと、バスとホテルの予約ページを新しいタブで開きます。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© 2025 予約ナビ（松本 → 東京）</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
